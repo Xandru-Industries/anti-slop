@@ -92,6 +92,20 @@ function typeSafeBaseURL() {
 	if (host !== "") return `${host}/v1`;
 	return env("TYPESAFE_AI_BASE_URL").replace(/\/+$/, "") || DEFAULT_TYPESAFE_URL;
 }
+function typeSafeHeaders() {
+	const raw = env("TYPESAFE_HEADERS");
+	if (raw === "") return {};
+	let parsed;
+	try {
+		parsed = JSON.parse(raw);
+	} catch {
+		return;
+	}
+	if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return void 0;
+	const entries = Object.entries(parsed);
+	if (!entries.every(([, value]) => typeof value === "string")) return void 0;
+	return Object.fromEntries(entries);
+}
 const hasGatewayCredentials = () => env("AI_GATEWAY_API_KEY") !== "" || env("VERCEL_OIDC_TOKEN") !== "";
 /** Named in the warning when no Jev credential of any kind is set. */
 const NO_JEV_CREDENTIALS = "no Jev credentials: TYPESAFE_API_KEY, TYPESAFE_AI_API_KEY, and AI_GATEWAY_API_KEY are all unset";
@@ -134,6 +148,11 @@ function backendFor(options) {
 	const typeSafeKey = env("TYPESAFE_API_KEY") || env("TYPESAFE_AI_API_KEY");
 	if (typeSafeKey !== "") {
 		const baseURL = typeSafeBaseURL();
+		const headers = typeSafeHeaders();
+		if (headers === void 0) return {
+			ok: false,
+			reason: "TYPESAFE_HEADERS must be a JSON object of string values"
+		};
 		return {
 			ok: true,
 			backend: {
@@ -141,6 +160,7 @@ function backendFor(options) {
 				model: options.model,
 				apiKey: typeSafeKey,
 				baseURL,
+				headers,
 				longContext: options.longContext
 			},
 			id: `typesafe ${baseURL} ${options.model}`

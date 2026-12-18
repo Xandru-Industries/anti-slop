@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const assets = join(root, "skills/install-anti-slop/assets");
 const jevSource = join(root, "vendor/oxlint-plugin-jev");
-const jevRepository = "https://github.com/K-Mistele/oxlint-plugin-jev";
+const jevRepository = "https://github.com/Xandru-Industries/oxlint-plugin-jev";
 const check = process.argv.includes("--check");
 
 function files(directory) {

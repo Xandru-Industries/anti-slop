@@ -79,6 +79,7 @@ type Backend = {
   model: string;
   apiKey: string;
   baseURL: string;
+  headers: Record<string, string>;
   longContext: boolean;
 } | {
   kind: 'gateway';

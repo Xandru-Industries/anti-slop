@@ -1,4 +1,4 @@
-import { a as JevPlugin, c as JevRulesPlugin, d as Target, f as Mode, i as JevOptions, l as JudgeOptions, o as JevPluginOptions, r as CiBehavior, s as JevRule, u as ModeOptions } from "./types-3pI5u-ld.mjs";
+import { a as JevPlugin, c as JevRulesPlugin, d as Target, f as Mode, i as JevOptions, l as JudgeOptions, o as JevPluginOptions, r as CiBehavior, s as JevRule, u as ModeOptions } from "./types-lGc6-moc.mjs";
 //#region src/index.d.ts
 declare const plugin: JevPlugin;
 /**

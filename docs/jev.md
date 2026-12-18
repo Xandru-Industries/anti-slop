@@ -90,6 +90,7 @@ Get an API key from <https://console.typesafe.ai>, or use an LLM judge (see [Jud
 | `TYPESAFE_API_KEY` | TypeSafe API key (`TYPESAFE_AI_API_KEY` works too). |
 | `AI_GATEWAY_API_KEY` | Needed instead when `model` is an AI Gateway id such as `typesafe-ai/jev`, or for an LLM judge without a `provider` module. |
 | `TYPESAFE_BASE_URL` | Another TypeSafe host, such as a mock, without `/v1`. |
+| `TYPESAFE_HEADERS` | Extra request headers for TypeSafe as a JSON object, such as `{"X-Proxy-Token":"..."}`, for a proxy or gateway that needs them. |
 | `JEV_MODE` | `all` asks about every match, even for rules set to `mode: "changed"`. |
 | `JEV_CHANGED_BASE` | The ref whose merge base with `HEAD` changed lines are measured from when a rule sets no `base` (default: the default branch). `modes/lint.ts` copies `ANTI_SLOP_BASE` into it. |
 | `CI` | With `ci: "fail"` (set in both plugin entries), a run that cannot reach Jev fails instead of skipping. |

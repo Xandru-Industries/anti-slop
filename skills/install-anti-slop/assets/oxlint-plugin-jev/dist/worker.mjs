@@ -5,13 +5,19 @@ import { createTypeSafeAi } from "@ai-sdk/typesafe-ai";
 import { APICallError, InvalidResponseDataError, Output, RetryError, experimental_decide, gateway, generateText, jsonSchema } from "ai";
 //#region src/worker.ts
 let cached = null;
-function typeSafeWith(apiKey, baseURL) {
-	const key = JSON.stringify([apiKey, baseURL]);
+function typeSafeWith(backend) {
+	const { apiKey, baseURL, headers } = backend;
+	const key = JSON.stringify([
+		apiKey,
+		baseURL,
+		headers
+	]);
 	if (cached === null || cached.key !== key) cached = {
 		key,
 		provider: createTypeSafeAi({
 			apiKey,
-			baseURL
+			baseURL,
+			headers
 		})
 	};
 	return cached.provider;
@@ -24,7 +30,7 @@ function reasonFor(error, lastAttemptError) {
 	return `${cause instanceof Error ? cause.name : "error"}: ${messageOf(cause)}`;
 }
 async function decide(backend, request, abortSignal, attempts) {
-	const inner = backend.kind === "typesafe" ? typeSafeWith(backend.apiKey, backend.baseURL).decisionModel(backend.model) : gateway.decisionModel(backend.model);
+	const inner = backend.kind === "typesafe" ? typeSafeWith(backend).decisionModel(backend.model) : gateway.decisionModel(backend.model);
 	let last;
 	const model = {
 		specificationVersion: inner.specificationVersion,
